@@ -1,0 +1,24 @@
+services:
+  ollama-core:
+    image: ollama/ollama:latest
+    container_name: abacus-ollama-core
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_storage:/root/.ollama
+    restart: unless-stopped
+
+  probabilitinator-service:
+    build:
+      context: ./possibilitinator
+    container_name: abacus-probabilitinator
+    ports:
+      - "8000:8000"
+    depends_on:
+      - ollama-core
+    restart: unless-stopped
+
+
+volumes:
+  ollama_storage:
+
